@@ -93,22 +93,22 @@ class PrivacyOverlayView(context: Context) : View(context) {
                 canvas.drawRect(0f, 0f, w, h, dimPaint)
 
                 if (meshEnabled) {
-                    val vAlpha = (alpha * 0.85f).toInt().coerceIn(60, 235)
+                    val vAlpha = (alpha * 0.92f).toInt().coerceIn(85, 242)
                     linePaint.color = Color.argb(vAlpha, 0, 0, 0)
-                    linePaint.strokeWidth = 2.2f
+                    linePaint.strokeWidth = 2.0f
                     var x = 0f
                     while (x < w) {
                         canvas.drawLine(x, 0f, x, h, linePaint)
-                        x += 5f
+                        x += 3.5f
                     }
-                    // Subtle horizontal micro-lines to form a stronger privacy grid
-                    val hAlpha = (alpha * 0.40f).toInt().coerceIn(30, 140)
+                    // Dense horizontal micro-lines for a tight, high-privacy grid
+                    val hAlpha = (alpha * 0.65f).toInt().coerceIn(55, 200)
                     linePaint.color = Color.argb(hAlpha, 0, 0, 0)
-                    linePaint.strokeWidth = 1.2f
+                    linePaint.strokeWidth = 1.6f
                     var y = 0f
                     while (y < h) {
                         canvas.drawLine(0f, y, w, y, linePaint)
-                        y += 8f
+                        y += 4.5f
                     }
                 }
             }
