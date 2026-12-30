@@ -114,7 +114,7 @@ class PrivacyOverlayView(context: Context) : View(context) {
             }
 
             PrivacyMode.SPOTLIGHT -> {
-                // Deeper shield outside the illuminated area
+                // Deeper shield outside the illuminated rectangular window
                 val alpha = (opacityPercent * 255 / 100).coerceIn(170, 248)
                 dimPaint.color = Color.argb(alpha, 0, 0, 0)
 
@@ -124,53 +124,33 @@ class PrivacyOverlayView(context: Context) : View(context) {
                     h * (spotlightYPercent / 100f)
                 }
 
-                if (useButtonAnchor && anchorX >= 0f && anchorY >= 0f) {
-                    // Illuminate a soft circular/oval spotlight centered on the floating button
-                    canvas.drawRect(0f, 0f, w, h, dimPaint)
-                    val radius = (h * (spotlightHeightPercent / 100f) * 0.85f).coerceIn(140f, w * 0.65f)
-                    clearPaint.shader = RadialGradient(
-                        anchorX.coerceIn(0f, w),
-                        centerY,
-                        radius,
-                        intArrayOf(
-                            Color.BLACK,
-                            Color.BLACK,
-                            Color.TRANSPARENT
-                        ),
-                        floatArrayOf(0f, 0.58f, 1f),
-                        Shader.TileMode.CLAMP
-                    )
-                    canvas.drawCircle(anchorX.coerceIn(0f, w), centerY, radius, clearPaint)
-                    clearPaint.shader = null
-                } else {
-                    // Horizontal reading band fallback when floating button is disabled
-                    val bandHeight = h * (spotlightHeightPercent / 100f)
-                    val top = (centerY - bandHeight / 2f).coerceIn(0f, h)
-                    val bottom = (centerY + bandHeight / 2f).coerceIn(0f, h)
-                    val feather = 44f
+                // Full-width horizontal rectangular window that moves up and down
+                val bandHeight = h * (spotlightHeightPercent / 100f)
+                val top = (centerY - bandHeight / 2f).coerceIn(0f, h)
+                val bottom = (centerY + bandHeight / 2f).coerceIn(0f, h)
+                val feather = 44f
 
-                    if (top > 0f) {
-                        canvas.drawRect(0f, 0f, w, top, dimPaint)
-                    }
-                    edgePaint.shader = LinearGradient(
-                        0f, top, 0f, (top + feather).coerceAtMost(bottom),
-                        Color.argb(alpha, 0, 0, 0), Color.TRANSPARENT,
-                        Shader.TileMode.CLAMP
-                    )
-                    canvas.drawRect(0f, top, w, (top + feather).coerceAtMost(bottom), edgePaint)
-
-                    edgePaint.shader = LinearGradient(
-                        0f, (bottom - feather).coerceAtLeast(top), 0f, bottom,
-                        Color.TRANSPARENT, Color.argb(alpha, 0, 0, 0),
-                        Shader.TileMode.CLAMP
-                    )
-                    canvas.drawRect(0f, (bottom - feather).coerceAtLeast(top), w, bottom, edgePaint)
-
-                    if (bottom < h) {
-                        canvas.drawRect(0f, bottom, w, h, dimPaint)
-                    }
-                    edgePaint.shader = null
+                if (top > 0f) {
+                    canvas.drawRect(0f, 0f, w, top, dimPaint)
                 }
+                edgePaint.shader = LinearGradient(
+                    0f, top, 0f, (top + feather).coerceAtMost(bottom),
+                    Color.argb(alpha, 0, 0, 0), Color.TRANSPARENT,
+                    Shader.TileMode.CLAMP
+                )
+                canvas.drawRect(0f, top, w, (top + feather).coerceAtMost(bottom), edgePaint)
+
+                edgePaint.shader = LinearGradient(
+                    0f, (bottom - feather).coerceAtLeast(top), 0f, bottom,
+                    Color.TRANSPARENT, Color.argb(alpha, 0, 0, 0),
+                    Shader.TileMode.CLAMP
+                )
+                canvas.drawRect(0f, (bottom - feather).coerceAtLeast(top), w, bottom, edgePaint)
+
+                if (bottom < h) {
+                    canvas.drawRect(0f, bottom, w, h, dimPaint)
+                }
+                edgePaint.shader = null
             }
         }
     }
