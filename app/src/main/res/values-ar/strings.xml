@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">شاشة الخصوصية</string>
+    <string name="notif_channel_name">خدمة شاشة الخصوصية</string>
+    <string name="notif_title">شاشة الخصوصية نشطة</string>
+    <string name="notif_text">اضغط للتحكم أو إيقاف الفلتر</string>
+    <string name="notif_action_toggle">إخفاء/إظهار</string>
+    <string name="notif_action_stop">إيقاف</string>
+
+    <string name="title_main">شاشة الخصوصية</string>
+    <string name="subtitle_main">تعتيم + فلتر شبكي + كشاف قراءة + زر عائم فوري فوق كل التطبيقات</string>
+    <string name="btn_lang_switch">English</string>
+
+    <string name="perm_title">مطلوب إذن الظهور فوق التطبيقات الأخرى</string>
+    <string name="perm_desc">عشان الفلتر والزر العائم يشتغلوا فوق واتساب والمتصفح، فعّل الإذن الأول.</string>
+    <string name="btn_grant_perm">تفعيل الإذن</string>
+
+    <string name="btn_start_service">تشغيل شاشة الخصوصية</string>
+    <string name="btn_stop_service">إيقاف شاشة الخصوصية</string>
+
+    <string name="section_mode">اختر الوضع</string>
+    <string name="mode_dim_filter">تعتيم + فلتر خصوصية شبكي</string>
+    <string name="mode_spotlight">الكشاف / نافذة القراءة (Spotlight)</string>
+    <string name="mode_panic">تعتيم فوري كامل (Panic Black)</string>
+
+    <string name="label_opacity">شدة التعتيم: %1$d%%</string>
+    <string name="switch_mesh">تفعيل الخطوط الشبكية (Mesh Filter)</string>
+    <string name="label_spotlight_y">مكان نافذة الكشاف (عمودياً): %1$d%%</string>
+    <string name="label_spotlight_height">حجم نافذة الكشاف: %1$d%%</string>
+    <string name="switch_floating">إظهار الزر العائم للتحكم السريع</string>
+    <string name="hint_floating">تلميح: ضغطة قصيرة على الزر العائم تُخفي/تُظهر التعتيم فوراً، وضغطة مطوّلة تبدّل بين الأوضاع.</string>
+    <string name="floating_cd">زر التحكم السريع في شاشة الخصوصية</string>
+</resources>

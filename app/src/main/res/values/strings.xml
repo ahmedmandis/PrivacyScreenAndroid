@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Privacy Screen</string>
+    <string name="notif_channel_name">Privacy Screen Service</string>
+    <string name="notif_title">Privacy Screen Active</string>
+    <string name="notif_text">Tap to control or stop the filter</string>
+    <string name="notif_action_toggle">Show/Hide</string>
+    <string name="notif_action_stop">Stop</string>
+
+    <string name="title_main">Privacy Screen</string>
+    <string name="subtitle_main">Dimming + mesh filter + reading spotlight + floating button over all apps</string>
+    <string name="btn_lang_switch">العربية</string>
+
+    <string name="perm_title">Overlay permission required</string>
+    <string name="perm_desc">To draw the privacy filter and floating button over WhatsApp, browsers, and other apps, please grant overlay permission first.</string>
+    <string name="btn_grant_perm">Grant Permission</string>
+
+    <string name="btn_start_service">Start Privacy Screen</string>
+    <string name="btn_stop_service">Stop Privacy Screen</string>
+
+    <string name="section_mode">Choose Mode</string>
+    <string name="mode_dim_filter">Dim + Privacy Mesh Filter</string>
+    <string name="mode_spotlight">Spotlight / Reading Window</string>
+    <string name="mode_panic">Instant Blackout (Panic Black)</string>
+
+    <string name="label_opacity">Dimming Intensity: %1$d%%</string>
+    <string name="switch_mesh">Enable Privacy Mesh Lines</string>
+    <string name="label_spotlight_y">Spotlight Position (Vertical): %1$d%%</string>
+    <string name="label_spotlight_height">Spotlight Window Size: %1$d%%</string>
+    <string name="switch_floating">Show Floating Quick Button</string>
+    <string name="hint_floating">Tip: Short tap on the floating button hides/shows the overlay immediately. Long press cycles between modes.</string>
+    <string name="floating_cd">Privacy Screen quick toggle button</string>
+</resources>
