@@ -197,6 +197,7 @@ class PrivacyOverlayService : Service() {
                     params.x = (initialX + dx).coerceAtLeast(0)
                     params.y = (initialY + dy).coerceAtLeast(0)
                     windowManager.updateViewLayout(view, params)
+                    pushButtonAnchor()
                     true
                 }
                 MotionEvent.ACTION_UP -> {
@@ -249,6 +250,23 @@ class PrivacyOverlayService : Service() {
             setColor(Color.parseColor(color))
             setStroke(2, Color.parseColor("#66FFFFFF"))
         }
+        pushButtonAnchor()
+    }
+
+    private fun pushButtonAnchor() {
+        val btn = floatingButton
+        val overlay = overlayView ?: return
+        val params = floatingParams
+        if (btn == null || params == null) {
+            overlay.updateButtonAnchor(-1f, -1f, false)
+            return
+        }
+        val screenW = resources.displayMetrics.widthPixels.toFloat()
+        val btnSize = if (btn.width > 0) btn.width.toFloat() else (52f * resources.displayMetrics.density)
+        // Gravity is TOP | END, so x is distance from right edge
+        val centerX = screenW - params.x - (btnSize / 2f)
+        val centerY = params.y + (btnSize / 2f)
+        overlay.updateButtonAnchor(centerX, centerY, true)
     }
 
     private fun createNotificationChannel() {
