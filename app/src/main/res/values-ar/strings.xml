@@ -1,12 +1,12 @@
 <resources>
-    <string name="app_name">شاشة الخصوصية</string>
-    <string name="notif_channel_name">خدمة شاشة الخصوصية</string>
-    <string name="notif_title">شاشة الخصوصية نشطة</string>
+    <string name="app_name">درع الخصوصية</string>
+    <string name="notif_channel_name">خدمة درع الخصوصية</string>
+    <string name="notif_title">درع الخصوصية نشط</string>
     <string name="notif_text">اضغط للتحكم أو إيقاف الفلتر</string>
     <string name="notif_action_toggle">إخفاء/إظهار</string>
     <string name="notif_action_stop">إيقاف</string>
 
-    <string name="title_main">شاشة الخصوصية</string>
+    <string name="title_main">درع الخصوصية</string>
     <string name="subtitle_main">تعتيم + فلتر شبكي + كشاف قراءة + زر عائم فوري فوق كل التطبيقات</string>
     <string name="btn_lang_switch">English</string>
 

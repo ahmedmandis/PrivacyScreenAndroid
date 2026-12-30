@@ -1,12 +1,12 @@
 <resources>
-    <string name="app_name">Privacy Screen</string>
-    <string name="notif_channel_name">Privacy Screen Service</string>
-    <string name="notif_title">Privacy Screen Active</string>
+    <string name="app_name">Privacy Shield</string>
+    <string name="notif_channel_name">Privacy Shield Service</string>
+    <string name="notif_title">Privacy Shield Active</string>
     <string name="notif_text">Tap to control or stop the filter</string>
     <string name="notif_action_toggle">Show/Hide</string>
     <string name="notif_action_stop">Stop</string>
 
-    <string name="title_main">Privacy Screen</string>
+    <string name="title_main">Privacy Shield</string>
     <string name="subtitle_main">Dimming + mesh filter + reading spotlight + floating button over all apps</string>
     <string name="btn_lang_switch">العربية</string>
 
