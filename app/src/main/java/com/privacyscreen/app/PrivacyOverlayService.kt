@@ -59,6 +59,9 @@ class PrivacyOverlayService : Service() {
     private var overlayView: PrivacyOverlayView? = null
     private var floatingButton: ImageButton? = null
     private var floatingParams: WindowManager.LayoutParams? = null
+    private var dismissView: ImageButton? = null
+    private var dismissParams: WindowManager.LayoutParams? = null
+    private var isOverDismissTarget: Boolean = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -97,8 +100,10 @@ class PrivacyOverlayService : Service() {
         isRunning = false
         overlayView?.let { runCatching { windowManager.removeView(it) } }
         floatingButton?.let { runCatching { windowManager.removeView(it) } }
+        dismissView?.let { runCatching { windowManager.removeView(it) } }
         overlayView = null
         floatingButton = null
+        dismissView = null
     }
 
     private fun attachOverlay() {
@@ -193,15 +198,28 @@ class PrivacyOverlayService : Service() {
                 MotionEvent.ACTION_MOVE -> {
                     val dx = (touchX - event.rawX).toInt()
                     val dy = (event.rawY - touchY).toInt()
-                    if (abs(dx) > 8 || abs(dy) > 8) moved = true
+                    if (abs(dx) > 8 || abs(dy) > 8) {
+                        moved = true
+                        showDismissTarget()
+                    }
                     params.x = (initialX + dx).coerceAtLeast(0)
                     params.y = (initialY + dy).coerceAtLeast(0)
                     windowManager.updateViewLayout(view, params)
                     pushButtonAnchor()
+                    if (moved) {
+                        updateDismissHover(event.rawX, event.rawY)
+                    }
                     true
                 }
                 MotionEvent.ACTION_UP -> {
+                    hideDismissTarget()
                     val elapsed = System.currentTimeMillis() - downTime
+                    if (moved && isOverDismissTarget) {
+                        isOverDismissTarget = false
+                        stopSelf()
+                        return@setOnTouchListener true
+                    }
+                    isOverDismissTarget = false
                     if (!moved) {
                         if (elapsed >= 550) {
                             // Long press: cycle privacy mode
@@ -224,6 +242,89 @@ class PrivacyOverlayService : Service() {
                 }
                 else -> false
             }
+        }
+    }
+
+    private fun ensureDismissTarget() {
+        if (dismissView != null) return
+        val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
+        } else {
+            @Suppress("DEPRECATION")
+            WindowManager.LayoutParams.TYPE_PHONE
+        }
+
+        val density = resources.displayMetrics.density
+        val sizePx = (64 * density).toInt()
+        val params = WindowManager.LayoutParams(
+            sizePx,
+            sizePx,
+            type,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
+            PixelFormat.TRANSLUCENT
+        ).apply {
+            gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
+            y = (56 * density).toInt()
+        }
+
+        val target = ImageButton(this).apply {
+            setImageResource(android.R.drawable.ic_menu_close_clear_cancel)
+            setColorFilter(Color.WHITE)
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(Color.parseColor("#CC1F2937"))
+                setStroke((2 * density).toInt(), Color.parseColor("#AAFFFFFF"))
+            }
+            visibility = View.GONE
+            contentDescription = "اسحب هنا لإغلاق الزر العائم"
+        }
+
+        dismissParams = params
+        dismissView = target
+        windowManager.addView(target, params)
+    }
+
+    private fun showDismissTarget() {
+        ensureDismissTarget()
+        dismissView?.let {
+            if (it.visibility != View.VISIBLE) {
+                it.visibility = View.VISIBLE
+            }
+        }
+    }
+
+    private fun hideDismissTarget() {
+        dismissView?.let {
+            it.animate().scaleX(1f).scaleY(1f).setDuration(100).start()
+            it.visibility = View.GONE
+        }
+    }
+
+    private fun updateDismissHover(rawX: Float, rawY: Float) {
+        val target = dismissView ?: return
+        val density = resources.displayMetrics.density
+        val dm = resources.displayMetrics
+        val targetCenterX = dm.widthPixels / 2f
+        val targetCenterY = dm.heightPixels - (56f * density) - (32f * density)
+        val distX = rawX - targetCenterX
+        val distY = rawY - targetCenterY
+        val distSq = distX * distX + distY * distY
+        val hitRadius = 90f * density
+        val over = distSq <= hitRadius * hitRadius
+
+        if (over != isOverDismissTarget) {
+            isOverDismissTarget = over
+            target.background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(Color.parseColor(if (over) "#E6EF4444" else "#CC1F2937"))
+                setStroke((2 * density).toInt(), Color.parseColor("#DDFFFFFF"))
+            }
+            target.animate()
+                .scaleX(if (over) 1.2f else 1f)
+                .scaleY(if (over) 1.2f else 1f)
+                .setDuration(120)
+                .start()
         }
     }
 
